@@ -1,0 +1,11 @@
+{
+  "name": "kapisql",
+  "version": "1.0.0",
+  "description": "Silnik SQL (MariaDB 10.4 / MySQL 8.0), interpreter PHP i mysql.connector dla Pythona w czystym JavaScripcie dla kursów KapiPasta",
+  "main": "index.js",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=20" },
+  "author": "CappySoft.pl",
+  "license": "MIT",
+  "private": true
+}
