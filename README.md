@@ -1,3 +1,4 @@
+<!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
 # KapiSQL i KapiPHP
 
 Silnik **SQL** zgodny z MariaDB 10.4 (XAMPP) i MySQL 8.0, interpreter **PHP 8.2** (podzbiór) z `mysqli` oraz moduł `mysql.connector` dla **Pythona**. Czysty JavaScript, wspólny dla kursów KapiPasta. Działa bez serwera, bez bibliotek i bez internetu, także po otwarciu strony z `file://` (Python w przeglądarce wymaga Pyodide, które wczytuje aplikacja).
