@@ -2,6 +2,6 @@
   "sql": ["sql/parse.js", "sql/values.js", "sql/engine.js", "sql/ddl.js", "sql/format.js", "sql/client.js"],
   "php": ["php/php.js"],
   "py": ["py/kpy.js"],
-  "api": ["kapisql.js"],
+  "api": ["cappysql.js"],
   "node": ["node/ksql-node.js", "node/pyrun.js"]
 }

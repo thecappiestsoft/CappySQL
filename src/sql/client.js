@@ -1,4 +1,4 @@
-/* ===== KapiSQL – konsola: wiersz poleceń XAMPP (Windows) i klient mysql =====
+/* ===== CappySQL – konsola: wiersz poleceń XAMPP (Windows) i klient mysql =====
    Bez DOM: przyjmuje wiersze tekstu, zwraca tekst. Używane w aplikacji i w tools/build.js. */
 (function (K) {
 'use strict';

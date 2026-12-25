@@ -1,4 +1,4 @@
-/* ===== KapiSQL – serwer, sesje, SELECT i modyfikacja danych =====
+/* ===== CappySQL – serwer, sesje, SELECT i modyfikacja danych =====
    Tryb jak w XAMPP (MariaDB 10.4, sql_mode z STRICT_TRANS_TABLES), porównania utf8mb4_polish_ci. */
 (function (K) {
 'use strict';

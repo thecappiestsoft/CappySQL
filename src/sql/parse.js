@@ -1,4 +1,4 @@
-/* ===== KapiSQL – lekser i parser dialektu MySQL / MariaDB =====
+/* ===== CappySQL – lekser i parser dialektu MySQL / MariaDB =====
    Wspólny dla aplikacji (przeglądarka) i tools/build.js (Node). Przestrzeń nazw: KSQL. */
 (function (K) {
 'use strict';

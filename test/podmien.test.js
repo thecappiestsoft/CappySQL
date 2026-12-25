@@ -3,7 +3,7 @@ const { test } = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
 const TOOL = path.join(__dirname, '..', 'tools', 'podmien.js'), SRC = path.join(__dirname, '..', 'src');
 const run = (...a) => { const r = cp.spawnSync(process.execPath, [TOOL, ...a], { encoding: 'utf8' }); return { code: r.status, txt: r.stdout + r.stderr }; };
-const app = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'kapisql-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const app = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cappysql-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 const FIRST = ['--katalog=js', '--czesci=sql'];
 const parse = d => path.join(d, 'js', 'sql', 'parse.js');
 
@@ -25,8 +25,8 @@ test('ręczna poprawka w aplikacji zatrzymuje podmianę i nic nie ginie', t => {
   assert.match(fs.readFileSync(parse(d), 'utf8'), /moja poprawka/); assert.ok(!fs.existsSync(path.join(d, 'js/sql/values.js')));
   assert.equal(run(d, '--wymus').code, 0); assert.equal(run(d, '--sprawdz').code, 0);
 });
-test('stara kopia zapisana w kapisql.json jest podmieniana bez --wymus', t => {
-  const d = app(t); run(d, ...FIRST); const m = path.join(d, 'kapisql.json'), j = JSON.parse(fs.readFileSync(m, 'utf8'));
+test('stara kopia zapisana w cappysql.json jest podmieniana bez --wymus', t => {
+  const d = app(t); run(d, ...FIRST); const m = path.join(d, 'cappysql.json'), j = JSON.parse(fs.readFileSync(m, 'utf8'));
   fs.writeFileSync(parse(d), '// stara wersja\n'); j.wersja = '0.9.0'; j.pliki['sql/parse.js'] = require('crypto').createHash('sha256').update('// stara wersja\n').digest('hex'); fs.writeFileSync(m, JSON.stringify(j));
   assert.equal(run(d).code, 0); assert.equal(run(d, '--sprawdz').code, 0);
 });

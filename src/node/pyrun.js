@@ -1,4 +1,4 @@
-/* Uruchamianie Pythona z mysql.connector w Node (sprawdzanie zadań): python3 + most do KapiSQL przez potoki 3/4 */
+/* Uruchamianie Pythona z mysql.connector w Node (sprawdzanie zadań): python3 + most do CappySQL przez potoki 3/4 */
 'use strict';
 const cp = require('child_process'), fs = require('fs'), path = require('path');
 const K = require('./ksql-node.js');
@@ -8,10 +8,10 @@ const WRAP = String.raw`
 import sys, os, io, types, traceback, json
 for _s in (sys.stdout, sys.stderr): _s.reconfigure(newline='\n')  # Windows: bez \r\n
 _rq = os.fdopen(3, 'w'); _rs = os.fdopen(4, 'r')
-def _kapisql_bridge(s):
+def _cappysql_bridge(s):
     _rq.write(s.replace('\n', ' ') + '\n'); _rq.flush()
     return _rs.readline()
-mod = types.ModuleType('mysql.connector'); mod.__dict__['_kapisql_bridge'] = _kapisql_bridge
+mod = types.ModuleType('mysql.connector'); mod.__dict__['_cappysql_bridge'] = _cappysql_bridge
 exec(compile(SHIM, 'mysql/connector/__init__.py', 'exec'), mod.__dict__)
 pkg = types.ModuleType('mysql'); pkg.connector = mod; pkg.__path__ = []
 sys.modules['mysql'] = pkg; sys.modules['mysql.connector'] = mod; sys.modules['mysql.connector.errors'] = mod.errors

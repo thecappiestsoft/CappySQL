@@ -1,5 +1,5 @@
-/* ===== KapiPy – Python (Pyodide w przeglądarce, python3 w tools/build.js) połączony z KapiSQL =====
-   Moduł mysql.connector to cienka nakładka w Pythonie (KPY.SHIM), która wysyła zapytania do KapiSQL
+/* ===== CappyPy – Python (Pyodide w przeglądarce, python3 w tools/build.js) połączony z CappySQL =====
+   Moduł mysql.connector to cienka nakładka w Pythonie (KPY.SHIM), która wysyła zapytania do CappySQL
    przez most JSON (KPY.bridge). Wartości wracają z typami jak w prawdziwym konektorze: Decimal, date, None. */
 (function (G) {
 'use strict';
@@ -8,7 +8,7 @@ const SHIM = String.raw`
 import json as _json, decimal as _decimal, datetime as _dt, sys as _sys, types as _types
 
 def _call(req):
-    return _json.loads(_kapisql_bridge(_json.dumps(req)))
+    return _json.loads(_cappysql_bridge(_json.dumps(req)))
 
 def _val(x):
     if isinstance(x, dict):

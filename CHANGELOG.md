@@ -4,16 +4,16 @@ Wersje według [SemVer](https://semver.org/lang/pl/). Zmiana wyniku lub komunika
 
 ## 1.0.0 – 2026-12-23
 
-Pierwsze wspólne wydanie. Silnik SQL pochodzi z KapiPasta-Bazy-Danych, interpreter PHP z KapiPasta-PHP. Druga kopia w żadnym z tych przypadków nie miała poprawki, której brakowałoby w wybranej.
+Pierwsze wspólne wydanie. Silnik SQL pochodzi z CappyPasta-Bazy-Danych, interpreter PHP z CappyPasta-PHP. Druga kopia w żadnym z tych przypadków nie miała poprawki, której brakowałoby w wybranej.
 
-Dodane: `KapiSQL.open`, ładowanie w Node, `tools/podmien.js`, `tools/pomiar.js`, testy.
+Dodane: `CappySQL.open`, ładowanie w Node, `tools/podmien.js`, `tools/pomiar.js`, testy.
 
-Co zyskuje KapiPasta-PHP:
+Co zyskuje CappyPasta-PHP:
 
 - dialekt MySQL 8.0 (`KSQL.setDialect('mysql')`); domyślnie nadal MariaDB,
-- nagłówek zrzutu bazy taki jak w XAMPP (`-- MariaDB dump 10.19 …`) zamiast `-- KapiSQL dump`.
+- nagłówek zrzutu bazy taki jak w XAMPP (`-- MariaDB dump 10.19 …`) zamiast `-- CappySQL dump`.
 
-Co zyskuje KapiPasta-Bazy-Danych:
+Co zyskuje CappyPasta-Bazy-Danych:
 
 - własne klasy, interfejsy, cechy i `match` w PHP (dotąd komunikat „własne klasy nie są potrzebne w tym kursie”),
 - sesje, ciasteczka, nagłówki, pliki i `password_hash` z `PASSWORD_DEFAULT`,

@@ -24,7 +24,7 @@ if (require.main === module) {
   const js = v => { const seen = new WeakSet(); return JSON.stringify(v, (k, x) => { if (typeof x === 'bigint') return x + 'n'; if (typeof x === 'function' || k === 'srv' || k === 'sess') return undefined; if (x && typeof x === 'object') { if (seen.has(x)) return '~'; seen.add(x); } return x; } ).replace(/\(\d+\.\d+ sec\)/g, '(czas)') || ''; };
   const rec = (name, a, r) => { n++; buf.push([name, sha(a), sha(r), process.env.TRACE_FULL ? JSON.stringify([a, r]) : ''].join('\t') + '\n'); if (buf.length > 500) flush(); };
   const empty = v => v === null || v === undefined || v === false || (typeof v === 'object' && !Object.keys(v).length);
-  // starsze KapiPHP zwraca tylko html, err i warnings – puste pola nowszego pomijamy
+  // starsze CappyPHP zwraca tylko html, err i warnings – puste pola nowszego pomijamy
   const phpRes = r => { const o = { html: r.html, err: r.err, warnings: r.warnings }; for (const k of Object.keys(r).sort()) if (!(k in o) && !empty(r[k]) && !(k === 'status' && r[k] === 200)) o[k] = r[k]; return o; };
   const hook = (o, k, name, args, res) => {
     const f = o && o[k]; if (typeof f !== 'function' || seenFn.has(f)) return;

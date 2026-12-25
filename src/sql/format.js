@@ -1,4 +1,4 @@
-/* ===== KapiSQL – wyświetlanie wyników jak w kliencie mysql (MariaDB) ===== */
+/* ===== CappySQL – wyświetlanie wyników jak w kliencie mysql (MariaDB) ===== */
 (function (K) {
 'use strict';
 const str = K.str;

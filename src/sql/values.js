@@ -1,4 +1,4 @@
-/* ===== KapiSQL – wartości, porównania, wyrażenia i funkcje ===== */
+/* ===== CappySQL – wartości, porównania, wyrażenia i funkcje ===== */
 (function (K) {
 'use strict';
 const E = (code, state, msg) => new K.SqlError(code, state, msg);

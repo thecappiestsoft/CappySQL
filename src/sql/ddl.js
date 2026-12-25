@@ -1,4 +1,4 @@
-/* ===== KapiSQL – struktura bazy (DDL), SHOW, użytkownicy i uprawnienia, zrzut bazy ===== */
+/* ===== CappySQL – struktura bazy (DDL), SHOW, użytkownicy i uprawnienia, zrzut bazy ===== */
 (function (K) {
 'use strict';
 const E = (code, state, msg) => new K.SqlError(code, state, msg);

@@ -1,4 +1,4 @@
-/* ===== KapiPHP – interpreter podzbioru PHP 8.2 (jak w XAMPP) z mysqli połączonym z KapiSQL =====
+/* ===== CappyPHP – interpreter podzbioru PHP 8.2 (jak w XAMPP) z mysqli połączonym z CappySQL =====
    Zakres: to, czego używają skrypty z egzaminu INF.03 – zmienne, tablice, pętle, funkcje, formularze ($_GET/$_POST),
    mysqli (proceduralnie i obiektowo), HTML przeplatany z PHP. Wynik: tekst HTML jak z serwera Apache. */
 (function (G) {
@@ -665,7 +665,7 @@ function run(code, o = {}) {
       case 'include': { const f = toStr(ev(scope, e.e)); const fn0 = f.replace(/^.*[\\/]/, ''); const src = (o.files && o.files[fn0] !== undefined) ? o.files[fn0] : fs[fn0]; if (src === undefined) { const kw = e.kw || 'include'; if (/^require/.test(kw)) { notice('Warning', `${kw}(${f}): Failed to open stream: No such file or directory`, e.line); throw fatal(`Uncaught Error: Failed opening required '${f}' (include_path='C:\\xampp\\php\\PEAR')`, e.line); } notice('Warning', `${kw}(${f}): Failed to open stream: No such file or directory`, e.line); notice('Warning', `${kw}(): Failed opening '${f}' for inclusion (include_path='C:\\xampp\\php\\PEAR')`, e.line); return false; } if (/_once$/.test(e.kw || '') && included.has(f)) return true; const sub = parse(src); for (const s of sub.body) { if (s.k === 'fn') { const nm = s.name.toLowerCase(); if (funcs.has(nm)) throw fatal(`Cannot redeclare ${s.name}() (previously declared in C:\\xampp\\htdocs\\kapi\\${fn0}:${funcs.get(nm).line || 1})`, s.line); funcs.set(nm, s); } if (s.k === 'class') pendingClasses.set(s.name.toLowerCase(), s); } included.add(f); execBlock(scope, sub.body); return 1; }
       case 'list': throw fatal('Uncaught Error: Cannot use list() outside assignment');
     }
-    throw fatal('KapiPHP: unsupported expression ' + e.k);
+    throw fatal('CappyPHP: unsupported expression ' + e.k);
   }
   function issetVal(scope, e) {
     if (e.k === 'var') return scope.vars.get(e.n);
@@ -731,7 +731,7 @@ function run(code, o = {}) {
       }
       case 'throw': { const v = ev(scope, s.e); throw new Thrown(v, s.line); }
     }
-    throw fatal('KapiPHP: unsupported statement ' + s.k);
+    throw fatal('CappyPHP: unsupported statement ' + s.k);
   }
   function excMethods(obj) { obj.methods = { getmessage: () => obj.p.message, getcode: () => obj.p.code || 0, getline: () => obj.p.line || curLine, getfile: () => file }; return obj; }
   function newObj(cls, args, rawArgs) {
@@ -810,7 +810,7 @@ function run(code, o = {}) {
   const mysqliErr = (e) => { const x = new PhpError('fatal', `Uncaught mysqli_sql_exception: ${e.message}`, curLine, 'mysqli_sql_exception'); x.msgOnly = e.message; x.code = e.code; return x; };
   function mysqliConnect(host, user, pass, db) {
     host = host === null || host === undefined ? 'localhost' : toStr(host); if (host === '127.0.0.1') host = 'localhost';
-    if (!srv) throw fatal('KapiPHP: brak serwera bazy danych');
+    if (!srv) throw fatal('CappyPHP: brak serwera bazy danych');
     if (!/^localhost(:3306)?$/i.test(host)) { const e = new K.SqlError(2002, 'HY000', 'php_network_getaddresses: getaddrinfo for ' + host + ' failed: Nieznany host.'); throw mysqliErr(e); }
     let sess; try { sess = srv.session({ user: toStr(user ?? 'root'), host: 'localhost', pass: toStr(pass ?? ''), db: db ? toStr(db) : undefined }); }
     catch (e) { if (e instanceof K.SqlError) throw mysqliErr(e); throw e; }
